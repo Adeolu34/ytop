@@ -33,99 +33,114 @@ export default function HomeHeroSlideshow() {
   }, [next]);
 
   return (
-    <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
-      {/* Slide 0 */}
-      <div
-        className="absolute inset-0 z-0 transition-opacity duration-700 ease-in-out"
-        style={{ opacity: slot0Visible ? 1 : 0 }}
-        aria-hidden={!slot0Visible}
-      >
-        <Image
-          src={slot0Slide.src}
-          alt={slot0Slide.alt}
-          fill
-          className="object-cover object-center"
-          priority={index === 0}
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-slate-900/60" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-900/40 to-slate-900/90" />
-      </div>
-      {/* Slide 1 */}
-      <div
-        className="absolute inset-0 z-0 transition-opacity duration-700 ease-in-out"
-        style={{ opacity: slot0Visible ? 0 : 1 }}
-        aria-hidden={slot0Visible}
-      >
-        <Image
-          src={slot1Slide.src}
-          alt={slot1Slide.alt}
-          fill
-          className="object-cover object-center"
-          priority={false}
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-slate-900/60" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-900/40 to-slate-900/90" />
-      </div>
+    <>
+      <section className="relative min-h-[78vh] flex items-center justify-center overflow-hidden bg-slate-950">
+        {/* Slide 0 */}
+        <div
+          className="absolute inset-0 z-0 transition-opacity duration-700 ease-in-out"
+          style={{ opacity: slot0Visible ? 1 : 0 }}
+          aria-hidden={!slot0Visible}
+        >
+          <Image
+            src={slot0Slide.src}
+            alt={slot0Slide.alt}
+            fill
+            className="object-cover object-center"
+            priority={index === 0}
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-slate-950/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950/45 to-slate-950/90" />
+        </div>
+        {/* Slide 1 */}
+        <div
+          className="absolute inset-0 z-0 transition-opacity duration-700 ease-in-out"
+          style={{ opacity: slot0Visible ? 0 : 1 }}
+          aria-hidden={slot0Visible}
+        >
+          <Image
+            src={slot1Slide.src}
+            alt={slot1Slide.alt}
+            fill
+            className="object-cover object-center"
+            priority={false}
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-slate-950/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950/45 to-slate-950/90" />
+        </div>
 
-      {/* Content - stitch hero */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 relative z-10">
-        <div className="text-center max-w-4xl mx-auto">
-          <span className="inline-block py-1 px-3 rounded-full bg-blue-100/90 dark:bg-blue-900/50 text-secondary dark:text-blue-300 text-sm font-bold tracking-wide mb-6 uppercase">
-            Since {ORG_FOUNDED_YEAR} • {ORG_RC_NUMBER}
-          </span>
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 text-white leading-tight drop-shadow-lg text-balance">
-            Developing Young People. Strengthening Communities. <br />
-            <span className="hero-text-gradient">Building the Future.</span>
-          </h1>
-          <p className="max-w-2xl mx-auto text-xl md:text-2xl font-semibold text-white mb-8 leading-relaxed drop-shadow-md">
-            Creating opportunities for young people to lead, grow and contribute to sustainable development.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link
-              href="/donate"
-              className="bg-primary hover:bg-primary-hover text-white text-lg px-8 py-4 rounded-full font-bold shadow-lg shadow-primary/30 transition-all transform hover:-translate-y-1"
-            >
-              Support Our Work
-            </Link>
-            <Link
-              href="/impact"
-              className="bg-white/95 dark:bg-gray-800/95 text-secondary dark:text-white border-2 border-white/80 dark:border-gray-600 hover:bg-secondary hover:text-white dark:hover:bg-gray-700 text-lg px-8 py-4 rounded-full font-bold transition-all transform hover:-translate-y-1"
-            >
-              Explore Our Impact
-            </Link>
+        {/* Hero Content */}
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 relative z-10">
+          <div className="text-center max-w-4xl mx-auto">
+            <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-blue-100 text-xs sm:text-sm font-semibold tracking-wider mb-7 uppercase">
+              Since {ORG_FOUNDED_YEAR} • {ORG_RC_NUMBER}
+            </span>
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6 text-white leading-[1.08] text-balance">
+              Developing Young People. Strengthening Communities.{' '}
+              <span className="text-blue-200">Building the Future.</span>
+            </h1>
+            <p className="max-w-2xl mx-auto text-lg sm:text-xl md:text-2xl font-normal text-slate-200 mb-10 leading-relaxed text-pretty">
+              Creating opportunities for young people to lead, grow and contribute to sustainable development.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <Link
+                href="/donate"
+                className="inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-white text-base sm:text-lg px-8 py-3.5 rounded-full font-semibold shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5"
+              >
+                Support Our Work
+              </Link>
+              <Link
+                href="/impact"
+                className="inline-flex items-center justify-center bg-white/10 backdrop-blur-md text-white border border-white/30 hover:bg-white hover:text-secondary text-base sm:text-lg px-8 py-3.5 rounded-full font-semibold transition-all hover:-translate-y-0.5"
+              >
+                Explore Our Impact
+              </Link>
+            </div>
+            <p className="mt-7 text-center">
+              <Link
+                href="/programs"
+                className="inline-flex items-center text-sm sm:text-base text-blue-200 font-medium hover:text-white underline underline-offset-4 transition-colors"
+              >
+                Discover Our Programmes
+              </Link>
+            </p>
           </div>
-          <p className="mt-6 text-center">
-            <Link href="/programs" className="text-white font-semibold underline underline-offset-4 hover:text-white/80 drop-shadow-md">
-              Discover Our Programmes
-            </Link>
-          </p>
-          <div className="max-w-2xl mx-auto space-y-3 text-base md:text-lg text-white/95 mt-10 leading-relaxed text-pretty drop-shadow-md">
-            <p>Young people are a powerful force for social and economic development. However, talent and ambition alone do not guarantee opportunity.</p>
-            <p>Access to quality learning, mentorship, leadership development, professional networks and meaningful participation remains uneven.</p>
-            <p>YTOP Global addresses these gaps by equipping young people with the knowledge, skills, confidence, and opportunities they need to become responsible leaders and active contributors to their communities.</p>
-            <p>Through leadership development, capacity building, mentorship, education and community-based initiatives, we support young people to turn their potential into meaningful action.</p>
+        </div>
+
+        {/* Dots */}
+        <div className="absolute bottom-7 left-0 right-0 z-10 flex justify-center gap-2.5">
+          {HERO_SLIDES.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => goTo(i)}
+              className="h-2 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent"
+              style={{
+                width: i === index ? '1.75rem' : '0.5rem',
+                backgroundColor: i === index ? 'white' : 'rgba(255,255,255,0.45)',
+              }}
+              aria-label={`Go to slide ${i + 1}`}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Editorial Context Band */}
+      <div className="bg-[#0B193E] border-t border-white/10 text-slate-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 text-sm sm:text-base leading-relaxed text-slate-300">
+            <div className="space-y-3">
+              <p>Young people are a powerful force for social and economic development. However, talent and ambition alone do not guarantee opportunity.</p>
+              <p>Access to quality learning, mentorship, leadership development, professional networks and meaningful participation remains uneven.</p>
+            </div>
+            <div className="space-y-3">
+              <p>YTOP Global addresses these gaps by equipping young people with the knowledge, skills, confidence, and opportunities they need to become responsible leaders and active contributors to their communities.</p>
+              <p>Through leadership development, capacity building, mentorship, education and community-based initiatives, we support young people to turn their potential into meaningful action.</p>
+            </div>
           </div>
         </div>
       </div>
-
-      {/* Dots */}
-      <div className="absolute bottom-8 left-0 right-0 z-10 flex justify-center gap-2">
-        {HERO_SLIDES.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => goTo(i)}
-            className="h-2.5 w-2.5 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-transparent"
-            style={{
-              backgroundColor: i === index ? 'white' : 'rgba(255,255,255,0.5)',
-              transform: i === index ? 'scale(1.25)' : 'scale(1)',
-            }}
-            aria-label={`Go to slide ${i + 1}`}
-          />
-        ))}
-      </div>
-    </section>
+    </>
   );
 }

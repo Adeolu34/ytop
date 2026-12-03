@@ -60,67 +60,73 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   },
 ];
 
-const linkClass = 'text-gray-200 hover:text-white hover:underline underline-offset-4 transition-colors duration-200 inline-block';
+const linkClass =
+  'text-slate-300 hover:text-white hover:translate-x-0.5 transition-all duration-150 inline-block';
 
 export default function Footer({ logoUrl, siteName = 'YTOP Global' }: FooterProps) {
   const currentYear = new Date().getFullYear();
   const logoSrc = logoUrl?.trim() || DEFAULT_LOGO;
 
   return (
-    <footer className="bg-secondary text-gray-300">
-      <div className="container mx-auto px-4 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-5">
+    <footer className="bg-[#0B193E] text-slate-300 border-t-4 border-primary">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+          <div className="lg:col-span-4 pr-0 lg:pr-6">
+            <div className="flex items-center gap-3.5 mb-5">
               <div className="relative h-11 w-[120px] flex-shrink-0">
                 <Image src={logoSrc} alt={siteName} fill className="object-contain object-left" sizes="120px" />
               </div>
               <div>
-                <div className="font-bold text-white text-lg uppercase">{siteName}</div>
-                <div className="text-sm text-slate-200">YTOP Youth Empowerment Foundation</div>
+                <div className="font-display font-bold text-white text-base uppercase tracking-wide">{siteName}</div>
+                <div className="text-xs text-blue-200/80">YTOP Youth Empowerment Foundation</div>
               </div>
             </div>
-            <p className="text-sm leading-relaxed mb-3">
+            <p className="text-sm leading-relaxed text-slate-300 mb-3">
               Developing young people through leadership, education, mentorship, capacity building and community engagement.
             </p>
-            <p className="text-sm leading-relaxed mb-5">
+            <p className="text-sm leading-relaxed text-slate-400 mb-6">
               We work to create opportunities for young people to develop their abilities, participate meaningfully in society and contribute to stronger communities.
             </p>
             <SocialIconLinks variant="footer" />
+
+            <div className="mt-8 pt-6 border-t border-white/10">
+              <h3 className="text-white font-semibold mb-2.5 text-xs uppercase tracking-wider">Newsletter</h3>
+              <FooterNewsletterForm />
+            </div>
           </div>
 
-          {COLUMNS.map((col) => (
-            <nav key={col.title} aria-label={col.title}>
-              <h3 className="text-white font-bold mb-4 text-sm uppercase tracking-wider">{col.title}</h3>
-              <ul className="space-y-3 text-sm">
-                {col.links.map(({ href, label }) => (
-                  <li key={label}>
-                    {href.startsWith('mailto:') ? (
-                      <a href={href} className={linkClass}>{label}</a>
-                    ) : (
-                      <Link href={href} className={linkClass}>{label}</Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-        </div>
-
-        <div className="mt-10 max-w-sm">
-          <h3 className="text-white font-semibold mb-2 text-sm">Newsletter</h3>
-          <FooterNewsletterForm />
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
+            {COLUMNS.map((col) => (
+              <nav key={col.title} aria-label={col.title}>
+                <h3 className="text-white font-display font-semibold mb-4 text-xs uppercase tracking-widest text-blue-200/90">
+                  {col.title}
+                </h3>
+                <ul className="space-y-2.5 text-sm">
+                  {col.links.map(({ href, label }) => (
+                    <li key={label}>
+                      {href.startsWith('mailto:') ? (
+                        <a href={href} className={linkClass}>{label}</a>
+                      ) : (
+                        <Link href={href} className={linkClass}>{label}</Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container mx-auto px-4 py-5">
-          <p className="text-sm text-slate-300 mb-3">Registration: CAC RC179444</p>
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-sm">
-            <div className="text-slate-300">
-              © {currentYear} YTOP Youth Empowerment Foundation. All rights reserved.
+      <div className="border-t border-white/10 bg-[#081330]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs sm:text-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-slate-400">
+              <span>© {currentYear} YTOP Youth Empowerment Foundation. All rights reserved.</span>
+              <span className="hidden sm:inline text-white/20">•</span>
+              <span className="text-slate-300 font-medium">Registration: CAC RC179444</span>
             </div>
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-slate-300">
               <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
               <Link href="/terms" className="hover:text-white transition-colors">Terms of Use</Link>
               <Link href="/safeguarding" className="hover:text-white transition-colors">Safeguarding</Link>

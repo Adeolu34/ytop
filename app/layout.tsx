@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
-import { Montserrat, Open_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import Script from "next/script";
 import { generateOrganizationSchema } from "@/components/SEOHead";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const fontDisplay = Montserrat({
+const fontDisplay = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
   variable: "--font-display",
   display: "swap",
 });
 
-const fontBody = Open_Sans({
+const fontBody = Inter({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-body",
   display: "swap",
 });

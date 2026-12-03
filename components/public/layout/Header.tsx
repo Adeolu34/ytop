@@ -10,9 +10,9 @@ type HeaderProps = {
 
 export default function Header({ logoUrl, siteName }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-gray-100 dark:border-gray-800 shadow-sm">
+    <header className="sticky top-0 z-50 bg-white/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+        <div className="flex justify-between items-center h-[4.5rem]">
           <Logo logoUrl={logoUrl} siteName={siteName} />
 
           <div className="hidden xl:block">
@@ -22,16 +22,16 @@ export default function Header({ logoUrl, siteName }: HeaderProps) {
           <div className="hidden xl:flex items-center gap-3">
             <Link
               href="/donate"
-              className="bg-primary hover:bg-primary-hover text-white px-6 py-2.5 rounded-full font-bold shadow-lg shadow-primary/30 transition-all duration-200 cursor-pointer transform hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm hover:shadow transition-all duration-200 cursor-pointer"
             >
               Donate Now
             </Link>
           </div>
 
-          <div className="xl:hidden flex items-center gap-2">
+          <div className="xl:hidden flex items-center gap-2.5">
             <Link
               href="/donate"
-              className="bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-full text-sm font-bold shadow-md shadow-primary/30 transition-colors"
+              className="bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition-colors"
             >
               Donate
             </Link>

@@ -52,17 +52,17 @@ export default async function ProgramsPage() {
       </PageHeader>
 
       <section className="py-20 bg-white dark:bg-background-dark">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {OFFICIAL.map((p) => (
-            <article key={p.slug} className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-dark shadow-sm hover:shadow-xl transition-shadow">
-              <div className="relative h-48">
-                <Image src={p.image} alt="" fill className="object-cover" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
+            <article key={p.slug} className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-surface-dark shadow-sm hover:shadow-lg hover:border-slate-300 transition-all duration-200">
+              <div className="relative h-52 overflow-hidden bg-slate-100">
+                <Image src={p.image} alt="" fill className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <h2 className="font-display text-2xl font-bold text-slate-900 dark:text-white mb-2">{p.title}</h2>
-                <p className="flex-1 text-slate-600 dark:text-slate-400 mb-5">{p.desc}</p>
-                <Link href={`/programs/${p.slug}`} className="inline-flex items-center font-semibold text-primary hover:underline">
-                  {p.cta} <ArrowRight className="ml-2 w-4 h-4" aria-hidden />
+                <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-2.5">{p.title}</h2>
+                <p className="flex-1 text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed mb-5">{p.desc}</p>
+                <Link href={`/programs/${p.slug}`} className="inline-flex items-center text-sm font-semibold text-primary hover:text-primary-hover transition-colors">
+                  {p.cta} <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </Link>
               </div>
             </article>
@@ -73,13 +73,13 @@ export default async function ProgramsPage() {
       {extra.length > 0 ? (
         <section className="pb-20 bg-white dark:bg-background-dark">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-3xl font-bold text-slate-900 dark:text-white mb-8">More programmes</h2>
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-8">More programmes</h2>
+            <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
               {extra.map((program) => (
-                <article key={program.id} className="flex flex-col rounded-2xl border border-slate-200 dark:border-slate-700 p-6">
+                <article key={program.id} className="flex flex-col rounded-2xl border border-slate-200/80 dark:border-slate-700 p-6 shadow-sm">
                   <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">{program.title}</h3>
                   <div className="prose prose-sm dark:prose-invert flex-1 line-clamp-4" dangerouslySetInnerHTML={{ __html: program.description }} />
-                  <Link href={`/programs/${program.slug}`} className="mt-4 inline-flex items-center font-semibold text-primary hover:underline">
+                  <Link href={`/programs/${program.slug}`} className="mt-4 inline-flex items-center text-sm font-semibold text-primary hover:underline">
                     Explore {program.title} <ArrowRight className="ml-2 w-4 h-4" aria-hidden />
                   </Link>
                 </article>
@@ -89,14 +89,14 @@ export default async function ProgramsPage() {
         </section>
       ) : null}
 
-      <section className="py-20 bg-secondary text-white">
+      <section className="py-20 bg-[#0B193E] text-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">Take part. Or help someone else take part.</h2>
+          <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight mb-7">Take part. Or help someone else take part.</h2>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/get-involved" className="px-8 py-4 bg-white text-secondary rounded-full font-bold hover:shadow-2xl transition-all">
+            <Link href="/get-involved" className="px-7 py-3.5 bg-white text-secondary rounded-full font-semibold hover:bg-blue-50 shadow-sm transition-all">
               Get Involved
             </Link>
-            <Link href="/donate" className="px-8 py-4 bg-primary text-white rounded-full font-bold border-2 border-primary hover:bg-primary-hover transition-all">
+            <Link href="/donate" className="px-7 py-3.5 bg-primary text-white rounded-full font-semibold hover:bg-primary-hover shadow-sm transition-all">
               Support Our Work
             </Link>
           </div>

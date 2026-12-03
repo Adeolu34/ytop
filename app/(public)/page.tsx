@@ -60,9 +60,9 @@ const FALLBACK_STORIES = [
 ];
 
 const outlineButton =
-  'inline-flex items-center justify-center px-8 py-3 border-2 border-secondary text-secondary dark:border-white dark:text-white font-bold rounded-full hover:bg-secondary hover:text-white transition-colors';
+  'inline-flex items-center justify-center px-7 py-3 border border-secondary/30 text-secondary dark:border-white/30 dark:text-white font-semibold rounded-full hover:bg-secondary hover:text-white hover:border-secondary transition-all duration-200';
 const solidButton =
-  'inline-flex items-center justify-center px-8 py-3 bg-primary hover:bg-primary-hover text-white font-bold rounded-full transition-colors';
+  'inline-flex items-center justify-center px-7 py-3 bg-primary hover:bg-primary-hover text-white font-semibold rounded-full shadow-sm hover:shadow transition-all duration-200';
 
 export default async function HomePage() {
   const { impactFigures: IMPACT_FIGURES } = await getSiteContent();
@@ -86,49 +86,72 @@ export default async function HomePage() {
       <HomeHeroSlideshow />
 
       {/* 1.2 Organisational Introduction */}
-      <section className="py-20 bg-white dark:bg-background-dark" aria-labelledby="who-heading">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 id="who-heading" className="font-display text-3xl md:text-4xl font-bold text-secondary dark:text-white mb-4">Who We Are</h2>
-          <div className="w-24 h-1 bg-primary mx-auto rounded-full mb-8" />
-          <div className="space-y-4 text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-            <p>YTOP Global is a youth-focused development organisation committed to strengthening young people&apos;s capacity to contribute meaningfully to society.</p>
-            <p>We believe that youth development requires more than occasional training or motivational activities. It requires sustained investment in knowledge, practical skills, leadership, mentorship, opportunities, and supportive institutions.</p>
-            <p>Our work focuses on creating platforms where young people can learn, build their skills, engage with experienced professionals, and contribute to community development.</p>
-            <p>We work with individuals, institutions, volunteers and development partners to expand opportunities for young people and support locally relevant solutions to development challenges.</p>
+      <section className="py-20 md:py-24 bg-white dark:bg-background-dark" aria-labelledby="who-heading">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-5">
+              <div className="h-1 w-12 rounded-full bg-primary mb-5" aria-hidden />
+              <h2 id="who-heading" className="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-6">
+                Who We Are
+              </h2>
+              <Link href="/about" className={solidButton}>
+                Learn More About YTOP
+                <ArrowRight className="ml-2 w-4 h-4" aria-hidden />
+              </Link>
+            </div>
+            <div className="lg:col-span-7 space-y-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p>YTOP Global is a youth-focused development organisation committed to strengthening young people&apos;s capacity to contribute meaningfully to society.</p>
+              <p>We believe that youth development requires more than occasional training or motivational activities. It requires sustained investment in knowledge, practical skills, leadership, mentorship, opportunities, and supportive institutions.</p>
+              <p>Our work focuses on creating platforms where young people can learn, build their skills, engage with experienced professionals, and contribute to community development.</p>
+              <p>We work with individuals, institutions, volunteers and development partners to expand opportunities for young people and support locally relevant solutions to development challenges.</p>
+            </div>
           </div>
-          <Link href="/about" className={`mt-8 ${solidButton}`}>
-            Learn More About YTOP
-          </Link>
         </div>
       </section>
 
       {/* 1.3 Impact at a Glance */}
       {IMPACT_FIGURES.length > 0 ? (
-        <section className="py-20 bg-secondary text-white" aria-labelledby="reach-heading">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-12 max-w-3xl mx-auto">
-              <h2 id="reach-heading" className="font-display text-3xl md:text-4xl font-bold mb-4">Our Work. Our Reach. Our Results.</h2>
-              <p className="text-blue-100 text-lg">
+        <section className="py-20 md:py-24 bg-[#0B193E] text-white" aria-labelledby="reach-heading">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-14 max-w-3xl mx-auto">
+              <div className="h-1 w-12 rounded-full bg-primary mx-auto mb-5" aria-hidden />
+              <h2 id="reach-heading" className="font-display text-3xl md:text-4xl font-bold tracking-tight mb-4">
+                Our Work. Our Reach. Our Results.
+              </h2>
+              <p className="text-blue-100/90 text-base sm:text-lg leading-relaxed">
                 Our commitment to youth development is reflected in the programmes we implement, the institutions we engage and the communities we serve.
               </p>
             </div>
-            <dl className="grid grid-cols-2 lg:grid-cols-3 gap-8 text-center">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {IMPACT_FIGURES.map((f) => (
-                <div key={f.label}>
-                  <dd className="font-display text-4xl md:text-6xl font-extrabold text-primary">{f.value}</dd>
-                  <dt className="mt-2 font-semibold text-white first-letter:uppercase">{f.label}</dt>
+                <div
+                  key={f.label}
+                  className="rounded-2xl bg-white/[0.05] border border-white/10 p-7 text-center backdrop-blur-sm"
+                >
+                  <dd className="font-display text-4xl md:text-5xl font-extrabold text-white tabular-nums tracking-tight">
+                    {f.value}
+                  </dd>
+                  <dt className="mt-2.5 text-sm sm:text-base font-semibold text-blue-100 first-letter:uppercase">
+                    {f.label}
+                  </dt>
                   {f.period || f.source ? (
-                    <p className="mt-1 text-sm text-blue-100">{[f.period, f.source].filter(Boolean).join(' · ')}</p>
+                    <p className="mt-1.5 text-xs sm:text-sm text-blue-200/75">
+                      {[f.period, f.source].filter(Boolean).join(' · ')}
+                    </p>
                   ) : null}
                 </div>
               ))}
             </dl>
-            <p className="mt-10 text-center text-blue-100 max-w-3xl mx-auto">
+            <p className="mt-10 text-center text-sm sm:text-base text-blue-100/85 max-w-3xl mx-auto leading-relaxed">
               These figures reflect our documented activities and organisational records. We continue to strengthen our monitoring and evaluation systems to measure not only participation but also the outcomes of our interventions.
             </p>
             <div className="mt-8 text-center">
-              <Link href="/impact" className="inline-flex items-center justify-center px-8 py-3 bg-white text-secondary font-bold rounded-full hover:bg-slate-100 transition-colors">
+              <Link
+                href="/impact"
+                className="inline-flex items-center justify-center px-7 py-3 bg-white text-secondary font-semibold rounded-full hover:bg-blue-50 transition-colors shadow-sm"
+              >
                 Explore Our Impact
+                <ArrowRight className="ml-2 w-4 h-4" aria-hidden />
               </Link>
             </div>
           </div>
@@ -136,21 +159,34 @@ export default async function HomePage() {
       ) : null}
 
       {/* 1.4 The Challenge We Address */}
-      <section className="py-20 bg-surface-light dark:bg-surface-dark" aria-labelledby="challenge-heading">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 id="challenge-heading" className="font-display text-3xl md:text-4xl font-bold text-secondary dark:text-white text-center mb-4">
-            Opportunity Should Not Depend on Where a Young Person Starts.
-          </h2>
-          <p className="text-center text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-4">
-            Across many communities, young people face barriers that limit their ability to develop their potential and participate fully in society.
-          </p>
-          <p className="text-center font-semibold text-gray-800 dark:text-gray-100 mb-6">These challenges include:</p>
+      <section className="py-20 md:py-24 bg-slate-50 dark:bg-surface-dark" aria-labelledby="challenge-heading">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <div className="h-1 w-12 rounded-full bg-primary mx-auto mb-5" aria-hidden />
+            <h2 id="challenge-heading" className="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-4">
+              Opportunity Should Not Depend on Where a Young Person Starts.
+            </h2>
+            <p className="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed mb-3">
+              Across many communities, young people face barriers that limit their ability to develop their potential and participate fully in society.
+            </p>
+            <p className="font-semibold text-sm uppercase tracking-wider text-secondary dark:text-blue-300">
+              These challenges include:
+            </p>
+          </div>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {CHALLENGES.map((c) => (
-              <li key={c} className="rounded-xl bg-white dark:bg-gray-800 border-l-4 border-primary p-5 shadow-sm text-gray-700 dark:text-gray-200">{c}</li>
+            {CHALLENGES.map((c, idx) => (
+              <li
+                key={c}
+                className="flex items-start gap-4 rounded-2xl bg-white dark:bg-gray-800/80 border border-slate-200/80 dark:border-gray-700 p-6 shadow-sm"
+              >
+                <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary font-display text-xs font-bold">
+                  0{idx + 1}
+                </span>
+                <span className="text-slate-700 dark:text-gray-200 text-base leading-relaxed">{c}</span>
+              </li>
             ))}
           </ul>
-          <div className="mt-10 space-y-3 text-center text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+          <div className="mt-10 space-y-2 text-center text-slate-600 dark:text-gray-300 max-w-3xl mx-auto text-base leading-relaxed">
             <p>Addressing these challenges requires deliberate investment in people, institutions and community-based development.</p>
             <p>YTOP Global contributes to this effort by creating opportunities for learning, leadership, collaboration and practical engagement.</p>
           </div>
@@ -158,19 +194,32 @@ export default async function HomePage() {
       </section>
 
       {/* 1.5 Our Development Approach */}
-      <section className="py-20 bg-background dark:bg-background-dark" aria-labelledby="approach-heading">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
-            <h2 id="approach-heading" className="font-display text-3xl md:text-4xl font-bold text-secondary dark:text-white mb-4">How We Create Opportunities for Change</h2>
-            <div className="w-24 h-1 bg-primary mx-auto rounded-full" />
-            <p className="mt-4 text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">We approach youth development through six interconnected areas.</p>
+      <section className="py-20 md:py-24 bg-white dark:bg-background-dark" aria-labelledby="approach-heading">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14 max-w-2xl mx-auto">
+            <div className="h-1 w-12 rounded-full bg-primary mx-auto mb-5" aria-hidden />
+            <h2 id="approach-heading" className="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-4">
+              How We Create Opportunities for Change
+            </h2>
+            <p className="text-slate-600 dark:text-gray-400 text-base sm:text-lg">
+              We approach youth development through six interconnected areas.
+            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {APPROACH.map((item) => (
-              <div key={item.num} className="p-8 bg-surface-light dark:bg-surface-dark rounded-xl border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-shadow">
-                <span className="font-display text-3xl font-extrabold text-primary">{item.num}.</span>
-                <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white mt-2 mb-3">{item.title}</h3>
-                <p className="text-gray-600 dark:text-gray-400">{item.description}</p>
+              <div
+                key={item.num}
+                className="group p-7 bg-slate-50/70 dark:bg-surface-dark rounded-2xl border border-slate-200/80 dark:border-gray-700 hover:bg-white dark:hover:bg-slate-800 hover:border-slate-300 hover:shadow-lg hover:shadow-slate-900/5 transition-all duration-200"
+              >
+                <span className="inline-flex items-center justify-center rounded-lg bg-primary/10 px-2.5 py-1 font-display text-xs font-bold text-primary">
+                  {item.num}
+                </span>
+                <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white mt-4 mb-2.5">
+                  {item.title}
+                </h3>
+                <p className="text-slate-600 dark:text-gray-400 text-sm sm:text-base leading-relaxed">
+                  {item.description}
+                </p>
               </div>
             ))}
           </div>
@@ -178,52 +227,77 @@ export default async function HomePage() {
       </section>
 
       {/* 1.6 Featured Programmes */}
-      <section className="py-20 bg-secondary dark:bg-slate-900 text-white" aria-labelledby="programmes-heading">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 id="programmes-heading" className="font-display text-3xl md:text-4xl font-bold mb-3">Programmes That Turn Development Priorities into Action</h2>
-            <p className="text-blue-100 max-w-2xl mx-auto">Our programmes provide structured opportunities for young people to learn, lead, participate and contribute.</p>
+      <section className="py-20 md:py-24 bg-[#0F2357] dark:bg-slate-900 text-white" aria-labelledby="programmes-heading">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14 max-w-2xl mx-auto">
+            <div className="h-1 w-12 rounded-full bg-primary mx-auto mb-5" aria-hidden />
+            <h2 id="programmes-heading" className="font-display text-3xl md:text-4xl font-bold tracking-tight mb-3">
+              Programmes That Turn Development Priorities into Action
+            </h2>
+            <p className="text-blue-100/90 text-base sm:text-lg">
+              Our programmes provide structured opportunities for young people to learn, lead, participate and contribute.
+            </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {FEATURED_PROGRAMMES.map((p) => (
-              <div key={p.title} className="flex flex-col rounded-xl bg-white/5 hover:bg-white/10 transition-colors p-6">
-                <h3 className="font-bold text-xl mb-2">{p.title}</h3>
-                <p className="text-blue-100 text-sm leading-relaxed mb-6 flex-1">{p.desc}</p>
-                <Link href={p.href} className="inline-flex items-center font-semibold text-white border-b-2 border-primary self-start hover:text-primary transition-colors pb-1">
-                  {p.cta} <ArrowRight className="ml-2 w-4 h-4" aria-hidden />
+              <div
+                key={p.title}
+                className="group flex flex-col rounded-2xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 hover:border-white/25 transition-all duration-200 p-7"
+              >
+                <h3 className="font-display font-bold text-xl mb-3 text-white">{p.title}</h3>
+                <p className="text-blue-100/85 text-sm leading-relaxed mb-6 flex-1">{p.desc}</p>
+                <Link
+                  href={p.href}
+                  className="inline-flex items-center text-sm font-semibold text-white group-hover:text-blue-200 transition-colors self-start"
+                >
+                  {p.cta}
+                  <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </Link>
               </div>
             ))}
           </div>
-          <div className="mt-10 text-center">
-            <Link href="/programs" className="inline-flex items-center font-semibold underline underline-offset-4 hover:text-primary">
-              Discover Our Programmes <ArrowRight className="ml-1 w-5 h-5" aria-hidden />
+          <div className="mt-12 text-center">
+            <Link
+              href="/programs"
+              className="inline-flex items-center px-7 py-3 rounded-full border border-white/30 text-white text-sm font-semibold hover:bg-white hover:text-secondary transition-colors"
+            >
+              Discover Our Programmes <ArrowRight className="ml-2 w-4 h-4" aria-hidden />
             </Link>
           </div>
         </div>
       </section>
 
       {/* 1.7 Impact Stories */}
-      <section className="py-20 bg-blue-50 dark:bg-slate-900/50" aria-labelledby="stories-heading">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-            <h2 id="stories-heading" className="font-display text-3xl md:text-4xl font-bold text-secondary dark:text-white">Behind Every Programme Is a Human Story.</h2>
-            <p className="text-gray-600 dark:text-gray-300">The value of youth development is best understood through the experiences of the people involved.</p>
-            <p className="text-gray-600 dark:text-gray-300">Our impact stories document how participation in learning, mentorship, and community initiatives influences individuals and their communities.</p>
-            <p className="text-gray-600 dark:text-gray-300">Through these stories, we highlight the experiences, contributions and progress of young people who have engaged with YTOP programmes.</p>
+      <section className="py-20 md:py-24 bg-slate-50 dark:bg-slate-900/50" aria-labelledby="stories-heading">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
+            <div className="h-1 w-12 rounded-full bg-primary mx-auto mb-5" aria-hidden />
+            <h2 id="stories-heading" className="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
+              Behind Every Programme Is a Human Story.
+            </h2>
+            <p className="text-slate-600 dark:text-gray-300">The value of youth development is best understood through the experiences of the people involved.</p>
+            <p className="text-slate-600 dark:text-gray-300">Our impact stories document how participation in learning, mentorship, and community initiatives influences individuals and their communities.</p>
+            <p className="text-slate-600 dark:text-gray-300">Through these stories, we highlight the experiences, contributions and progress of young people who have engaged with YTOP programmes.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {stories.map((t) => (
-              <figure key={t.name} className="bg-white dark:bg-surface-dark p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 relative">
-                <Quote className="w-12 h-12 text-gray-100 dark:text-gray-700 absolute top-4 right-4" aria-hidden />
-                <blockquote className="text-gray-600 dark:text-gray-300 mb-6 italic relative z-10">&ldquo;{t.quote}&rdquo;</blockquote>
-                <figcaption className="flex items-center">
-                  <div className="w-12 h-12 rounded-full mr-4 flex-shrink-0 bg-secondary text-white flex items-center justify-center font-bold" aria-hidden>
+              <figure
+                key={t.name}
+                className="flex flex-col justify-between bg-white dark:bg-surface-dark p-7 rounded-2xl shadow-sm border border-slate-200/80 dark:border-gray-700 relative"
+              >
+                <div>
+                  <Quote className="w-8 h-8 text-primary/20 mb-4" aria-hidden />
+                  <blockquote className="text-slate-700 dark:text-gray-300 mb-6 text-base leading-relaxed">
+                    &ldquo;{t.quote}&rdquo;
+                  </blockquote>
+                </div>
+                <figcaption className="flex items-center pt-4 border-t border-slate-100 dark:border-gray-800">
+                  <div className="w-10 h-10 rounded-full mr-3.5 flex-shrink-0 bg-secondary text-white flex items-center justify-center font-display text-sm font-bold" aria-hidden>
                     {t.name.charAt(0)}
                   </div>
                   <div>
-                    <p className="font-bold text-gray-900 dark:text-white">{t.name}</p>
-                    <p className="text-xs text-primary font-semibold uppercase">{t.role}</p>
+                    <p className="font-semibold text-sm text-slate-900 dark:text-white">{t.name}</p>
+                    <p className="text-xs text-primary font-medium">{t.role}</p>
                   </div>
                 </figcaption>
               </figure>
@@ -232,6 +306,7 @@ export default async function HomePage() {
           <div className="mt-10 text-center">
             <Link href="/impact/stories" className={solidButton}>
               Read Their Stories
+              <ArrowRight className="ml-2 w-4 h-4" aria-hidden />
             </Link>
           </div>
         </div>
@@ -239,36 +314,42 @@ export default async function HomePage() {
 
       {/* 1.8 Institutional Partnerships */}
       <section className="py-20 bg-white dark:bg-background-dark" aria-labelledby="partners-heading">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 id="partners-heading" className="font-display text-3xl md:text-4xl font-bold text-secondary dark:text-white mb-6">Progress Requires Collaboration.</h2>
-          <div className="space-y-4 text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-            <p>Sustainable youth development requires the combined efforts of communities, institutions, businesses, development organisations and individuals.</p>
-            <p>YTOP Global welcomes partnerships with organisations that share a commitment to education, leadership development, youth participation and community transformation.</p>
-            <p>We work to establish collaborations that combine resources, expertise, networks and implementation capacity to address relevant development priorities.</p>
-          </div>
-          <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact?subject=Partnership%20enquiry" className={solidButton}>
-              Partner With YTOP
-            </Link>
-            <Link href="/get-involved/partner" className={outlineButton}>
-              Explore Partnership Opportunities
-            </Link>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl bg-slate-50 dark:bg-surface-dark border border-slate-200/80 dark:border-gray-700 p-8 sm:p-12 md:p-14 text-center">
+            <div className="h-1 w-12 rounded-full bg-primary mx-auto mb-5" aria-hidden />
+            <h2 id="partners-heading" className="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-6">
+              Progress Requires Collaboration.
+            </h2>
+            <div className="space-y-4 text-base sm:text-lg text-slate-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto">
+              <p>Sustainable youth development requires the combined efforts of communities, institutions, businesses, development organisations and individuals.</p>
+              <p>YTOP Global welcomes partnerships with organisations that share a commitment to education, leadership development, youth participation and community transformation.</p>
+              <p>We work to establish collaborations that combine resources, expertise, networks and implementation capacity to address relevant development priorities.</p>
+            </div>
+            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/contact?subject=Partnership%20enquiry" className={solidButton}>
+                Partner With YTOP
+              </Link>
+              <Link href="/get-involved/partner" className={outlineButton}>
+                Explore Partnership Opportunities
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
       {/* 1.9 Fundraising Section */}
-      <section className="py-20 bg-surface-light dark:bg-surface-dark" aria-labelledby="fundraising-heading">
+      <section className="py-20 bg-slate-50 dark:bg-surface-dark border-t border-slate-200/70 dark:border-gray-800" aria-labelledby="fundraising-heading">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 id="fundraising-heading" className="font-display text-3xl md:text-4xl font-bold text-secondary dark:text-white mb-6">
+          <div className="h-1 w-12 rounded-full bg-primary mx-auto mb-5" aria-hidden />
+          <h2 id="fundraising-heading" className="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-6">
             Invest in Young People. Support the Work That Creates Opportunities.
           </h2>
-          <div className="space-y-4 text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+          <div className="space-y-4 text-base sm:text-lg text-slate-600 dark:text-gray-300 leading-relaxed">
             <p>Many young people have the willingness and ability to contribute to society but lack access to the opportunities and resources that support their development.</p>
             <p>Your support helps YTOP expand its programmes, reach underserved communities and provide more young people with access to learning, mentorship and leadership development.</p>
             <p>Whether you are an individual donor, corporate organisation, foundation or member of the diaspora, you can contribute to this work.</p>
           </div>
-          <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="mt-9 flex flex-col sm:flex-row flex-wrap gap-3.5 justify-center">
             <Link href="/donate" className={solidButton}>Make a Donation</Link>
             <Link href="/get-involved/sponsor" className={outlineButton}>Sponsor a Programme</Link>
             <Link href="/donate#monthly-giving" className={outlineButton}>Become a Monthly Supporter</Link>
@@ -277,33 +358,39 @@ export default async function HomePage() {
       </section>
 
       {/* 1.10 Newsletter Section */}
-      <section className="py-16 bg-secondary text-white" aria-labelledby="newsletter-heading">
+      <section className="py-16 md:py-20 bg-[#0B193E] text-white" aria-labelledby="newsletter-heading">
         <div className="max-w-xl mx-auto px-4 text-center">
-          <h2 id="newsletter-heading" className="font-display text-3xl font-bold mb-3">Stay Connected to the Work We Do.</h2>
-          <p className="text-blue-100 mb-6">Receive updates on our programmes, community initiatives, development insights, and opportunities to support young people.</p>
+          <h2 id="newsletter-heading" className="font-display text-2xl sm:text-3xl font-bold tracking-tight mb-3">
+            Stay Connected to the Work We Do.
+          </h2>
+          <p className="text-blue-100/90 mb-7 text-sm sm:text-base">
+            Receive updates on our programmes, community initiatives, development insights, and opportunities to support young people.
+          </p>
           <FooterNewsletterForm />
-          <p className="mt-3 text-sm text-blue-100">By subscribing, you agree to receive relevant updates from YTOP Global. You may unsubscribe at any time.</p>
+          <p className="mt-3.5 text-xs sm:text-sm text-blue-200/75">
+            By subscribing, you agree to receive relevant updates from YTOP Global. You may unsubscribe at any time.
+          </p>
         </div>
       </section>
 
       {/* 1.11 Final Homepage Call to Action */}
-      <section className="py-20 md:py-24 bg-primary" aria-labelledby="final-cta-heading">
+      <section className="py-20 md:py-24 bg-gradient-to-br from-primary to-[#991B1B]" aria-labelledby="final-cta-heading">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 id="final-cta-heading" className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-6">
+          <h2 id="final-cta-heading" className="font-display text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-6 text-balance">
             The Future of Our Communities Depends on the Opportunities We Create Today.
           </h2>
-          <div className="space-y-3 text-white/95 text-lg mb-10 max-w-2xl mx-auto">
+          <div className="space-y-3 text-white/90 text-base sm:text-lg mb-10 max-w-2xl mx-auto">
             <p>Every young person deserves an opportunity to learn, develop, and contribute.</p>
             <p>Join YTOP Global in supporting initiatives that strengthen young people and create pathways for meaningful community participation.</p>
           </div>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/donate" className="inline-flex items-center justify-center px-8 py-4 bg-white text-primary font-bold rounded-full hover:bg-gray-100 shadow-xl transition-all text-lg">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3.5 justify-center">
+            <Link href="/donate" className="inline-flex items-center justify-center px-8 py-3.5 bg-white text-primary font-semibold rounded-full hover:bg-slate-100 shadow-lg transition-all text-base">
               Support Our Mission
             </Link>
-            <Link href="/get-involved/volunteer" className="inline-flex items-center justify-center px-8 py-4 border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-primary transition-all text-lg">
+            <Link href="/get-involved/volunteer" className="inline-flex items-center justify-center px-8 py-3.5 border border-white/60 text-white font-semibold rounded-full hover:bg-white hover:text-primary transition-all text-base">
               Become a Volunteer
             </Link>
-            <Link href="/get-involved/partner" className="inline-flex items-center justify-center px-8 py-4 border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-primary transition-all text-lg">
+            <Link href="/get-involved/partner" className="inline-flex items-center justify-center px-8 py-3.5 border border-white/60 text-white font-semibold rounded-full hover:bg-white hover:text-primary transition-all text-base">
               Partner With Us
             </Link>
           </div>

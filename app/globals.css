@@ -5,25 +5,24 @@
 :root {
   --background: #ffffff;
   --foreground: #0f172a;
-  /* Stitch-unified theme (primary red, secondary navy) */
-  /* Primary red darkened from #EF4444: white text on it is 4.83:1 (WCAG AA needs 4.5:1; the old red was 3.76:1). */
+  /* Unified institutional palette (primary crimson, secondary deep navy) */
   --primary: #DC2626;
   --primary-hover: #B91C1C;
   --secondary: #1E3A8A;
-  --secondary-hover: #1e40af;
-  --background-light: #f8f6f6;
+  --secondary-hover: #172E6E;
+  --background-light: #f8fafc;
   --background-dark: #0F172A;
-  --surface-light: #F3F4F6;
+  --surface-light: #f1f5f9;
   --surface-dark: #1E293B;
   /* YTOP brand (kept for compatibility) */
   --ytop-red: #DC2626;
   --ytop-red-hover: #B91C1C;
   --ytop-red-light: #fef2f2;
   --ytop-blue: #1E3A8A;
-  --ytop-blue-hover: #1e40af;
+  --ytop-blue-hover: #172E6E;
   --ytop-blue-light: #eff6ff;
   --ytop-blue-dark: #1E3A8A;
-  --ytop-blue-darker: #172554;
+  --ytop-blue-darker: #0f172a;
   --ytop-yellow: #eab308;
   --ytop-yellow-light: #fefce8;
 }

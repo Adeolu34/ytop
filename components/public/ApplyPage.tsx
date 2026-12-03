@@ -28,16 +28,16 @@ export default function ApplyPage({
         title={headline}
         eyebrow={<Link href="/get-involved" className="hover:underline">← Get Involved</Link>}
       />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="grid gap-12 lg:grid-cols-2">
-        <div>
-          <div className="space-y-4 text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-16">
+      <div className="grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <div className="space-y-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
             {paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
         </div>
-        <div className="bg-white rounded-2xl shadow-xl p-8 border border-slate-100 self-start">
+        <div className="lg:col-span-6 bg-white dark:bg-surface-dark rounded-2xl shadow-sm p-6 sm:p-8 border border-slate-200/80 dark:border-slate-700 self-start">
           <EnquiryForm
             formType={formType}
             intro={formIntro}

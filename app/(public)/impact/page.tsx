@@ -56,15 +56,15 @@ export default async function ImpactPage() {
       </PageHeader>
 
       {IMPACT_FIGURES.length > 0 ? (
-        <section className="w-full bg-slate-50 dark:bg-surface-dark text-slate-900 dark:text-white py-16" aria-labelledby="impact-figures-heading">
+        <section className="w-full bg-slate-50 dark:bg-surface-dark text-slate-900 dark:text-white py-16 border-b border-slate-200/70 dark:border-slate-800" aria-labelledby="impact-figures-heading">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 id="impact-figures-heading" className="font-display text-3xl font-bold text-center mb-10">Our Work. Our Reach. Our Results.</h2>
-            <dl className="grid grid-cols-2 lg:grid-cols-3 gap-8 text-center">
+            <h2 id="impact-figures-heading" className="font-display text-3xl font-bold text-center mb-10 tracking-tight">Our Work. Our Reach. Our Results.</h2>
+            <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-center">
               {IMPACT_FIGURES.map((f) => (
-                <div key={f.label}>
-                  <dd className="font-display text-4xl md:text-5xl font-extrabold text-primary">{f.value}</dd>
-                  <dt className="mt-2 font-semibold first-letter:uppercase">{f.label}</dt>
-                  {f.period || f.source ? <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{[f.period, f.source].filter(Boolean).join(' · ')}</p> : null}
+                <div key={f.label} className="rounded-2xl bg-white dark:bg-background-dark border border-slate-200/80 dark:border-slate-700 p-7 shadow-sm">
+                  <dd className="font-display text-4xl md:text-5xl font-extrabold text-primary tabular-nums">{f.value}</dd>
+                  <dt className="mt-2 font-semibold text-slate-900 dark:text-white first-letter:uppercase">{f.label}</dt>
+                  {f.period || f.source ? <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">{[f.period, f.source].filter(Boolean).join(' · ')}</p> : null}
                 </div>
               ))}
             </dl>
@@ -74,19 +74,20 @@ export default async function ImpactPage() {
 
       {/* 4.2 Impact Framework */}
       <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <h2 className="font-display text-slate-900 dark:text-white text-3xl font-bold text-center mb-3">How We Measure Our Work</h2>
+        <div className="h-1 w-12 rounded-full bg-primary mx-auto mb-5" aria-hidden />
+        <h2 className="font-display text-slate-900 dark:text-white text-3xl font-bold text-center mb-3 tracking-tight">How We Measure Our Work</h2>
         <p className="text-slate-600 dark:text-slate-400 text-center max-w-2xl mx-auto mb-12">We distinguish between three levels of programme results.</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {LEVELS.map((level) => (
-            <div key={level.title} className="bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 rounded-xl p-6 flex flex-col">
+            <div key={level.title} className="bg-white dark:bg-background-dark border border-slate-200/80 dark:border-slate-800 rounded-2xl p-7 shadow-sm flex flex-col">
               <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">{level.title}</h3>
-              <p className="text-slate-600 dark:text-slate-400 text-sm mb-4">{level.intro}</p>
-              <p className="text-sm font-bold text-slate-600 uppercase mb-3">Examples:</p>
+              <p className="text-slate-600 dark:text-slate-400 text-sm mb-5 leading-relaxed">{level.intro}</p>
+              <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Examples:</p>
               <ul className="flex flex-col gap-3">
                 {level.examples.map((e) => (
-                  <li key={e} className="flex gap-3 items-start">
-                    <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" aria-hidden />
-                    <span className="text-sm text-slate-700 dark:text-slate-300">{e}</span>
+                  <li key={e} className="flex gap-2.5 items-start">
+                    <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0 mt-1" aria-hidden />
+                    <span className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{e}</span>
                   </li>
                 ))}
               </ul>
@@ -97,16 +98,20 @@ export default async function ImpactPage() {
       </section>
 
       {/* 4.3 Impact Reporting */}
-      <section className="w-full bg-slate-50 dark:bg-surface-dark py-20">
+      <section className="w-full bg-slate-50 dark:bg-surface-dark py-20 border-y border-slate-200/70 dark:border-slate-800">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="font-display text-slate-900 dark:text-white text-3xl font-bold mb-4">Accountability Through Reporting</h2>
+          <div className="h-1 w-12 rounded-full bg-primary mx-auto mb-5" aria-hidden />
+          <h2 className="font-display text-slate-900 dark:text-white text-3xl font-bold mb-4 tracking-tight">Accountability Through Reporting</h2>
           <p className="text-slate-600 dark:text-slate-400 mb-4">
             We recognise that beneficiaries, donors, partners and the public have a legitimate interest in understanding our work.
           </p>
           <p className="text-slate-600 dark:text-slate-400 mb-6">Our reporting process aims to communicate:</p>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left mb-8">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left mb-9">
             {REPORTING.map((r) => (
-              <li key={r} className="rounded-xl border-l-4 border-primary bg-white dark:bg-background-dark p-4 text-slate-700 dark:text-slate-200">{r}</li>
+              <li key={r} className="flex items-center gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-background-dark p-4 text-slate-700 dark:text-slate-200 shadow-sm">
+                <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0" aria-hidden />
+                <span>{r}</span>
+              </li>
             ))}
           </ul>
           <Link href="/reports" className={solidButton}>View Our Reports</Link>
