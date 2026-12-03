@@ -74,13 +74,14 @@ export default async function DonatePage() {
   return (
     <div className="min-h-screen">
       {/* 6.1 Main Donation Page */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0a0f1e] via-[#1a1040] to-[#2d0a0e] py-20 md:py-28">
-        <div className="pointer-events-none absolute -left-32 -top-32 h-[500px] w-[500px] rounded-full bg-[#ba0013]/20 blur-3xl" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0B193E] via-secondary to-[#172E6E] py-16 md:py-24 border-b border-white/10">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-primary/15 blur-3xl" aria-hidden />
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center">
-          <h1 className="font-display text-4xl font-black leading-tight tracking-tight text-white drop-shadow-lg sm:text-5xl md:text-6xl">
+          <div className="h-1 w-12 rounded-full bg-primary mx-auto mb-5" aria-hidden />
+          <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl text-balance">
             Your Support Helps Create Opportunities for Young People.
           </h1>
-          <div className="mx-auto mt-8 max-w-2xl space-y-4 text-lg leading-relaxed text-white/90">
+          <div className="mx-auto mt-6 max-w-2xl space-y-4 text-base sm:text-lg leading-relaxed text-blue-100/90">
             <p>Across communities, many young people have the potential to lead, innovate, and contribute to social and economic development.</p>
             <p>However, access to learning opportunities, mentorship, resources, and platforms that support their development remains limited.</p>
             <p>YTOP Global works to address these gaps through leadership development, capacity building, education, mentorship, and community-based initiatives.</p>

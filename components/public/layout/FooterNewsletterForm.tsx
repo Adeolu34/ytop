@@ -71,20 +71,20 @@ export default function FooterNewsletterForm() {
 
   return (
     <div>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-2 sm:flex-row">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-2.5 sm:flex-row">
         <input
           type="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="Enter your email address."
-          className="flex-1 px-3 py-2.5 bg-white/10 border border-white/20 rounded-lg text-sm placeholder:text-gray-400 text-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/50 transition-all duration-200"
+          className="flex-1 px-4 py-2.5 bg-white/10 border border-white/20 rounded-xl text-sm placeholder:text-slate-300/70 text-white focus:outline-none focus:border-white/50 focus:ring-2 focus:ring-primary/50 transition-all duration-200"
           required
           aria-label="Email address"
         />
         <button
           type="submit"
           disabled={isSubmitting}
-          className="px-4 py-2.5 bg-primary text-white rounded-full hover:bg-primary-hover transition-all duration-200 text-sm font-semibold cursor-pointer transform hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-70"
+          className="px-5 py-2.5 bg-primary text-white rounded-xl hover:bg-primary-hover transition-all duration-200 text-sm font-semibold cursor-pointer shadow-sm disabled:cursor-not-allowed disabled:opacity-70 whitespace-nowrap"
         >
           {isSubmitting ? 'Saving...' : 'Subscribe to Our Newsletter'}
         </button>

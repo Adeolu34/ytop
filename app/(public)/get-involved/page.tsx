@@ -84,24 +84,26 @@ export default function GetInvolvedPage() {
           <section
             key={o.title}
             id={o.href.split('/').pop()}
-            className={`py-16 scroll-mt-24 ${i % 2 === 0 ? 'bg-white dark:bg-background-dark' : 'bg-slate-50 dark:bg-surface-dark'}`}
+            className={`py-16 scroll-mt-24 ${i % 2 === 0 ? 'bg-white dark:bg-background-dark' : 'bg-slate-50 dark:bg-surface-dark border-y border-slate-200/70 dark:border-slate-800'}`}
           >
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex items-center gap-3 mb-3">
-                <Icon className="w-8 h-8 text-primary" aria-hidden />
-                <p className="text-sm font-bold uppercase tracking-wider text-primary">{o.title}</p>
+              <div className="flex items-center gap-3 mb-4">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <Icon className="w-5 h-5" aria-hidden />
+                </span>
+                <p className="text-xs font-bold uppercase tracking-wider text-primary">{o.title}</p>
               </div>
-              <h2 className="font-display text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-5 max-w-3xl">{o.headline}</h2>
-              <div className="space-y-4 text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-5 max-w-3xl tracking-tight">{o.headline}</h2>
+              <div className="space-y-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
                 {o.paragraphs.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </div>
               <Link
                 href={o.href}
-                className="mt-8 inline-flex items-center px-8 py-3 bg-primary text-white font-bold rounded-full hover:bg-primary-hover shadow-lg shadow-primary/30 transition"
+                className="mt-8 inline-flex items-center px-7 py-3 bg-primary text-white text-sm sm:text-base font-semibold rounded-full hover:bg-primary-hover shadow-sm transition"
               >
-                {o.cta} <ArrowRight className="w-5 h-5 ml-2" aria-hidden />
+                {o.cta} <ArrowRight className="w-4 h-4 ml-2" aria-hidden />
               </Link>
             </div>
           </section>
