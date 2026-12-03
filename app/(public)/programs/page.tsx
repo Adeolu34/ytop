@@ -5,6 +5,7 @@ import { loadWithDatabaseFallback } from '@/lib/public-db';
 import { mongoListActivePrograms } from '@/lib/mongo-public';
 import { generateSEOMetadata } from '@/components/SEOHead';
 import PageHeader from '@/components/public/PageHeader';
+import Reveal from '@/components/public/Reveal';
 
 /** CDN ISR — lib/public-page-config.ts */
 export const revalidate = 60;
@@ -53,19 +54,21 @@ export default async function ProgramsPage() {
 
       <section className="py-20 bg-white dark:bg-background-dark">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-          {OFFICIAL.map((p) => (
-            <article key={p.slug} className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-surface-dark shadow-sm hover:shadow-lg hover:border-slate-300 transition-all duration-200">
-              <div className="relative h-52 overflow-hidden bg-slate-100">
-                <Image src={p.image} alt="" fill className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-2.5">{p.title}</h2>
-                <p className="flex-1 text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed mb-5">{p.desc}</p>
-                <Link href={`/programs/${p.slug}`} className="inline-flex items-center text-sm font-semibold text-primary hover:text-primary-hover transition-colors">
-                  {p.cta} <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
-                </Link>
-              </div>
-            </article>
+          {OFFICIAL.map((p, idx) => (
+            <Reveal key={p.slug} delay={(idx % 3) * 80} className="h-full">
+              <article className="h-full group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-surface-dark shadow-sm hover:shadow-lg hover:border-slate-300 hover:-translate-y-0.5 transition-all duration-200">
+                <div className="relative h-52 overflow-hidden bg-slate-100">
+                  <Image src={p.image} alt="" fill className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-2.5">{p.title}</h2>
+                  <p className="flex-1 text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed mb-5">{p.desc}</p>
+                  <Link href={`/programs/${p.slug}`} className="inline-flex items-center text-sm font-semibold text-primary hover:text-primary-hover transition-colors">
+                    {p.cta} <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                  </Link>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>

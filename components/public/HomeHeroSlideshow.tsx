@@ -37,7 +37,7 @@ export default function HomeHeroSlideshow() {
       <section className="relative min-h-[78vh] flex items-center justify-center overflow-hidden bg-slate-950">
         {/* Slide 0 */}
         <div
-          className="absolute inset-0 z-0 transition-opacity duration-700 ease-in-out"
+          className="absolute inset-0 z-0 transition-opacity duration-1000 ease-in-out"
           style={{ opacity: slot0Visible ? 1 : 0 }}
           aria-hidden={!slot0Visible}
         >
@@ -45,7 +45,7 @@ export default function HomeHeroSlideshow() {
             src={slot0Slide.src}
             alt={slot0Slide.alt}
             fill
-            className="object-cover object-center"
+            className={`object-cover object-center transition-transform duration-[6000ms] ease-out ${slot0Visible ? 'scale-105' : 'scale-100'}`}
             priority={index === 0}
             sizes="100vw"
           />
@@ -54,7 +54,7 @@ export default function HomeHeroSlideshow() {
         </div>
         {/* Slide 1 */}
         <div
-          className="absolute inset-0 z-0 transition-opacity duration-700 ease-in-out"
+          className="absolute inset-0 z-0 transition-opacity duration-1000 ease-in-out"
           style={{ opacity: slot0Visible ? 0 : 1 }}
           aria-hidden={slot0Visible}
         >
@@ -62,7 +62,7 @@ export default function HomeHeroSlideshow() {
             src={slot1Slide.src}
             alt={slot1Slide.alt}
             fill
-            className="object-cover object-center"
+            className={`object-cover object-center transition-transform duration-[6000ms] ease-out ${!slot0Visible ? 'scale-105' : 'scale-100'}`}
             priority={false}
             sizes="100vw"
           />
@@ -73,17 +73,17 @@ export default function HomeHeroSlideshow() {
         {/* Hero Content */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 relative z-10">
           <div className="text-center max-w-4xl mx-auto">
-            <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-blue-100 text-xs sm:text-sm font-semibold tracking-wider mb-7 uppercase">
+            <span className="animate-fade-up inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-blue-100 text-xs sm:text-sm font-semibold tracking-wider mb-7 uppercase">
               Since {ORG_FOUNDED_YEAR} • {ORG_RC_NUMBER}
             </span>
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6 text-white leading-[1.08] text-balance">
+            <h1 className="animate-fade-up-1 font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6 text-white leading-[1.08] text-balance">
               Developing Young People. Strengthening Communities.{' '}
               <span className="text-blue-200">Building the Future.</span>
             </h1>
-            <p className="max-w-2xl mx-auto text-lg sm:text-xl md:text-2xl font-normal text-slate-200 mb-10 leading-relaxed text-pretty">
+            <p className="animate-fade-up-2 max-w-2xl mx-auto text-lg sm:text-xl md:text-2xl font-normal text-slate-200 mb-10 leading-relaxed text-pretty">
               Creating opportunities for young people to lead, grow and contribute to sustainable development.
             </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <div className="animate-fade-up-3 flex flex-col sm:flex-row justify-center gap-4">
               <Link
                 href="/donate"
                 className="inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-white text-base sm:text-lg px-8 py-3.5 rounded-full font-semibold shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5"
@@ -97,7 +97,7 @@ export default function HomeHeroSlideshow() {
                 Explore Our Impact
               </Link>
             </div>
-            <p className="mt-7 text-center">
+            <p className="animate-fade-up-3 mt-7 text-center">
               <Link
                 href="/programs"
                 className="inline-flex items-center text-sm sm:text-base text-blue-200 font-medium hover:text-white underline underline-offset-4 transition-colors"

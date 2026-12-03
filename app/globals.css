@@ -197,6 +197,33 @@ body {
   background-size: 2000px 100%;
 }
 
+@keyframes fade-up-classic {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up-classic 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-1 {
+  animation: fade-up-classic 0.75s cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+.animate-fade-up-2 {
+  animation: fade-up-classic 0.75s cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}
+
+.animate-fade-up-3 {
+  animation: fade-up-classic 0.75s cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+}
+
 /* Focus visible states for accessibility */
 @layer base {
   /* Two-tone ring: the navy outline shows on light backgrounds, the white inner ring shows on navy

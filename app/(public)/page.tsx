@@ -6,6 +6,7 @@ import { generateSEOMetadata } from '@/components/SEOHead';
 import FooterNewsletterForm from '@/components/public/layout/FooterNewsletterForm';
 import { getSiteContent } from '@/lib/site-content';
 import { ArrowRight, Quote } from 'lucide-react';
+import Reveal from '@/components/public/Reveal';
 
 /** CDN ISR: 60s (see lib/public-page-config.ts). Must be a literal for Next.js. */
 export const revalidate = 60;
@@ -88,7 +89,8 @@ export default async function HomePage() {
       {/* 1.2 Organisational Introduction */}
       <section className="py-20 md:py-24 bg-white dark:bg-background-dark" aria-labelledby="who-heading">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-5">
               <div className="h-1 w-12 rounded-full bg-primary mb-5" aria-hidden />
               <h2 id="who-heading" className="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-6">
@@ -106,6 +108,7 @@ export default async function HomePage() {
               <p>We work with individuals, institutions, volunteers and development partners to expand opportunities for young people and support locally relevant solutions to development challenges.</p>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -123,23 +126,22 @@ export default async function HomePage() {
               </p>
             </div>
             <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {IMPACT_FIGURES.map((f) => (
-                <div
-                  key={f.label}
-                  className="rounded-2xl bg-white/[0.05] border border-white/10 p-7 text-center backdrop-blur-sm"
-                >
-                  <dd className="font-display text-4xl md:text-5xl font-extrabold text-white tabular-nums tracking-tight">
-                    {f.value}
-                  </dd>
-                  <dt className="mt-2.5 text-sm sm:text-base font-semibold text-blue-100 first-letter:uppercase">
-                    {f.label}
-                  </dt>
-                  {f.period || f.source ? (
-                    <p className="mt-1.5 text-xs sm:text-sm text-blue-200/75">
-                      {[f.period, f.source].filter(Boolean).join(' · ')}
-                    </p>
-                  ) : null}
-                </div>
+              {IMPACT_FIGURES.map((f, idx) => (
+                <Reveal key={f.label} delay={(idx % 3) * 80}>
+                  <div className="h-full rounded-2xl bg-white/[0.05] border border-white/10 hover:border-white/25 p-7 text-center backdrop-blur-sm transition-colors duration-200">
+                    <dd className="font-display text-4xl md:text-5xl font-extrabold text-white tabular-nums tracking-tight">
+                      {f.value}
+                    </dd>
+                    <dt className="mt-2.5 text-sm sm:text-base font-semibold text-blue-100 first-letter:uppercase">
+                      {f.label}
+                    </dt>
+                    {f.period || f.source ? (
+                      <p className="mt-1.5 text-xs sm:text-sm text-blue-200/75">
+                        {[f.period, f.source].filter(Boolean).join(' · ')}
+                      </p>
+                    ) : null}
+                  </div>
+                </Reveal>
               ))}
             </dl>
             <p className="mt-10 text-center text-sm sm:text-base text-blue-100/85 max-w-3xl mx-auto leading-relaxed">
@@ -175,14 +177,15 @@ export default async function HomePage() {
           </div>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {CHALLENGES.map((c, idx) => (
-              <li
-                key={c}
-                className="flex items-start gap-4 rounded-2xl bg-white dark:bg-gray-800/80 border border-slate-200/80 dark:border-gray-700 p-6 shadow-sm"
-              >
-                <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary font-display text-xs font-bold">
-                  0{idx + 1}
-                </span>
-                <span className="text-slate-700 dark:text-gray-200 text-base leading-relaxed">{c}</span>
+              <li key={c}>
+                <Reveal delay={(idx % 2) * 80} className="h-full">
+                  <div className="h-full flex items-start gap-4 rounded-2xl bg-white dark:bg-gray-800/80 border border-slate-200/80 dark:border-gray-700 hover:border-slate-300 p-6 shadow-sm transition-colors duration-200">
+                    <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary font-display text-xs font-bold">
+                      0{idx + 1}
+                    </span>
+                    <span className="text-slate-700 dark:text-gray-200 text-base leading-relaxed">{c}</span>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -206,21 +209,20 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {APPROACH.map((item) => (
-              <div
-                key={item.num}
-                className="group p-7 bg-slate-50/70 dark:bg-surface-dark rounded-2xl border border-slate-200/80 dark:border-gray-700 hover:bg-white dark:hover:bg-slate-800 hover:border-slate-300 hover:shadow-lg hover:shadow-slate-900/5 transition-all duration-200"
-              >
-                <span className="inline-flex items-center justify-center rounded-lg bg-primary/10 px-2.5 py-1 font-display text-xs font-bold text-primary">
-                  {item.num}
-                </span>
-                <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white mt-4 mb-2.5">
-                  {item.title}
-                </h3>
-                <p className="text-slate-600 dark:text-gray-400 text-sm sm:text-base leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
+            {APPROACH.map((item, idx) => (
+              <Reveal key={item.num} delay={(idx % 3) * 80} className="h-full">
+                <div className="h-full group p-7 bg-slate-50/70 dark:bg-surface-dark rounded-2xl border border-slate-200/80 dark:border-gray-700 hover:bg-white dark:hover:bg-slate-800 hover:border-slate-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/5 transition-all duration-200">
+                  <span className="inline-flex items-center justify-center rounded-lg bg-primary/10 px-2.5 py-1 font-display text-xs font-bold text-primary">
+                    {item.num}
+                  </span>
+                  <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white mt-4 mb-2.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-slate-600 dark:text-gray-400 text-sm sm:text-base leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -239,21 +241,20 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {FEATURED_PROGRAMMES.map((p) => (
-              <div
-                key={p.title}
-                className="group flex flex-col rounded-2xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 hover:border-white/25 transition-all duration-200 p-7"
-              >
-                <h3 className="font-display font-bold text-xl mb-3 text-white">{p.title}</h3>
-                <p className="text-blue-100/85 text-sm leading-relaxed mb-6 flex-1">{p.desc}</p>
-                <Link
-                  href={p.href}
-                  className="inline-flex items-center text-sm font-semibold text-white group-hover:text-blue-200 transition-colors self-start"
-                >
-                  {p.cta}
-                  <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
-                </Link>
-              </div>
+            {FEATURED_PROGRAMMES.map((p, idx) => (
+              <Reveal key={p.title} delay={(idx % 3) * 80} className="h-full">
+                <div className="h-full group flex flex-col rounded-2xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 hover:border-white/25 hover:-translate-y-0.5 transition-all duration-200 p-7">
+                  <h3 className="font-display font-bold text-xl mb-3 text-white">{p.title}</h3>
+                  <p className="text-blue-100/85 text-sm leading-relaxed mb-6 flex-1">{p.desc}</p>
+                  <Link
+                    href={p.href}
+                    className="inline-flex items-center text-sm font-semibold text-white group-hover:text-blue-200 transition-colors self-start"
+                  >
+                    {p.cta}
+                    <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                  </Link>
+                </div>
+              </Reveal>
             ))}
           </div>
           <div className="mt-12 text-center">
@@ -280,27 +281,26 @@ export default async function HomePage() {
             <p className="text-slate-600 dark:text-gray-300">Through these stories, we highlight the experiences, contributions and progress of young people who have engaged with YTOP programmes.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {stories.map((t) => (
-              <figure
-                key={t.name}
-                className="flex flex-col justify-between bg-white dark:bg-surface-dark p-7 rounded-2xl shadow-sm border border-slate-200/80 dark:border-gray-700 relative"
-              >
-                <div>
-                  <Quote className="w-8 h-8 text-primary/20 mb-4" aria-hidden />
-                  <blockquote className="text-slate-700 dark:text-gray-300 mb-6 text-base leading-relaxed">
-                    &ldquo;{t.quote}&rdquo;
-                  </blockquote>
-                </div>
-                <figcaption className="flex items-center pt-4 border-t border-slate-100 dark:border-gray-800">
-                  <div className="w-10 h-10 rounded-full mr-3.5 flex-shrink-0 bg-secondary text-white flex items-center justify-center font-display text-sm font-bold" aria-hidden>
-                    {t.name.charAt(0)}
-                  </div>
+            {stories.map((t, idx) => (
+              <Reveal key={t.name} delay={idx * 90} className="h-full">
+                <figure className="h-full flex flex-col justify-between bg-white dark:bg-surface-dark p-7 rounded-2xl shadow-sm border border-slate-200/80 dark:border-gray-700 hover:shadow-md transition-shadow duration-200 relative">
                   <div>
-                    <p className="font-semibold text-sm text-slate-900 dark:text-white">{t.name}</p>
-                    <p className="text-xs text-primary font-medium">{t.role}</p>
+                    <Quote className="w-8 h-8 text-primary/20 mb-4" aria-hidden />
+                    <blockquote className="text-slate-700 dark:text-gray-300 mb-6 text-base leading-relaxed">
+                      &ldquo;{t.quote}&rdquo;
+                    </blockquote>
                   </div>
-                </figcaption>
-              </figure>
+                  <figcaption className="flex items-center pt-4 border-t border-slate-100 dark:border-gray-800">
+                    <div className="w-10 h-10 rounded-full mr-3.5 flex-shrink-0 bg-secondary text-white flex items-center justify-center font-display text-sm font-bold" aria-hidden>
+                      {t.name.charAt(0)}
+                    </div>
+                    <div>
+                      <p className="font-semibold text-sm text-slate-900 dark:text-white">{t.name}</p>
+                      <p className="text-xs text-primary font-medium">{t.role}</p>
+                    </div>
+                  </figcaption>
+                </figure>
+              </Reveal>
             ))}
           </div>
           <div className="mt-10 text-center">

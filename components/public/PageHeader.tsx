@@ -39,18 +39,18 @@ export default function PageHeader({ title, children, eyebrow, align = 'center' 
       <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-14 md:py-20">
         <div className={centred ? 'text-center' : ''}>
           {eyebrow ? (
-            <div className="mb-4 text-xs sm:text-sm font-semibold tracking-wide text-blue-200">
+            <div className="animate-fade-up mb-4 text-xs sm:text-sm font-semibold tracking-wide text-blue-200">
               {eyebrow}
             </div>
           ) : (
-            <div className={`mb-5 h-1 w-12 rounded-full bg-primary ${centred ? 'mx-auto' : ''}`} aria-hidden />
+            <div className={`animate-fade-up mb-5 h-1 w-12 rounded-full bg-primary ${centred ? 'mx-auto' : ''}`} aria-hidden />
           )}
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.12] tracking-tight text-balance">
+          <h1 className="animate-fade-up-1 font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.12] tracking-tight text-balance">
             {title}
           </h1>
           {children ? (
             <div
-              className={`mt-5 space-y-3 text-base md:text-lg text-blue-100/90 leading-relaxed text-pretty ${
+              className={`animate-fade-up-2 mt-5 space-y-3 text-base md:text-lg text-blue-100/90 leading-relaxed text-pretty ${
                 centred ? 'mx-auto max-w-3xl' : 'max-w-3xl'
               }`}
             >

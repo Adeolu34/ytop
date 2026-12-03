@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { CheckCircle2 } from 'lucide-react';
 import { getSiteContent } from '@/lib/site-content';
 import PageHeader from '@/components/public/PageHeader';
+import Reveal from '@/components/public/Reveal';
 
 /** CDN ISR: figures edited in the admin appear within a minute. */
 export const revalidate = 60;
@@ -78,20 +79,22 @@ export default async function ImpactPage() {
         <h2 className="font-display text-slate-900 dark:text-white text-3xl font-bold text-center mb-3 tracking-tight">How We Measure Our Work</h2>
         <p className="text-slate-600 dark:text-slate-400 text-center max-w-2xl mx-auto mb-12">We distinguish between three levels of programme results.</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {LEVELS.map((level) => (
-            <div key={level.title} className="bg-white dark:bg-background-dark border border-slate-200/80 dark:border-slate-800 rounded-2xl p-7 shadow-sm flex flex-col">
-              <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">{level.title}</h3>
-              <p className="text-slate-600 dark:text-slate-400 text-sm mb-5 leading-relaxed">{level.intro}</p>
-              <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Examples:</p>
-              <ul className="flex flex-col gap-3">
-                {level.examples.map((e) => (
-                  <li key={e} className="flex gap-2.5 items-start">
-                    <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0 mt-1" aria-hidden />
-                    <span className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{e}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {LEVELS.map((level, idx) => (
+            <Reveal key={level.title} delay={idx * 90} className="h-full">
+              <div className="h-full bg-white dark:bg-background-dark border border-slate-200/80 dark:border-slate-800 rounded-2xl p-7 shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col">
+                <h3 className="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">{level.title}</h3>
+                <p className="text-slate-600 dark:text-slate-400 text-sm mb-5 leading-relaxed">{level.intro}</p>
+                <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Examples:</p>
+                <ul className="flex flex-col gap-3">
+                  {level.examples.map((e) => (
+                    <li key={e} className="flex gap-2.5 items-start">
+                      <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0 mt-1" aria-hidden />
+                      <span className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{e}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           ))}
         </div>
         <p className="mt-10 text-center text-slate-600 dark:text-slate-400">We will report these results according to available evidence and appropriate measurement periods.</p>
