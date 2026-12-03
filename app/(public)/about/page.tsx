@@ -88,7 +88,7 @@ export default async function AboutPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative min-h-[500px] flex items-center justify-center bg-cover bg-center">
+      <section className="relative min-h-[440px] flex items-center justify-center bg-slate-950 overflow-hidden">
         <Image
           src="/media/2025/09/WhatsApp-Image-2025-09-18-at-14.44.29_da1e90ac.jpg"
           alt="YTOP Global community gathering"
@@ -97,11 +97,13 @@ export default async function AboutPage() {
           priority
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-black/60" />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center text-white relative z-10">
-          <h1 className="font-display text-4xl md:text-6xl font-black leading-tight tracking-tight mb-6">About YTOP Global</h1>
-          <p className="text-xl md:text-2xl font-semibold mb-4">Developing people. Strengthening communities. Expanding opportunities.</p>
-          <p className="text-lg text-gray-200 max-w-2xl mx-auto font-medium">
+        <div className="absolute inset-0 bg-slate-950/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950/50 to-slate-950/85" />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center text-white relative z-10 py-16">
+          <div className="h-1 w-12 rounded-full bg-primary mx-auto mb-5" aria-hidden />
+          <h1 className="font-display text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-5">About YTOP Global</h1>
+          <p className="text-lg md:text-2xl font-medium text-blue-100 mb-3">Developing people. Strengthening communities. Expanding opportunities.</p>
+          <p className="text-base md:text-lg text-slate-200 max-w-2xl mx-auto">
             We believe that investing in young people is essential to building inclusive, resilient and sustainable communities.
           </p>
         </div>
@@ -109,12 +111,12 @@ export default async function AboutPage() {
 
       {/* Who We Are */}
       <section className="py-20 px-4 sm:px-6 max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="space-y-8">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-900 text-primary text-xs font-bold uppercase tracking-wider">
-              <Users className="w-4 h-4" /> Who We Are
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+          <div className="space-y-6">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider">
+              <Users className="w-3.5 h-3.5" /> Who We Are
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold leading-tight">
+            <h2 className="font-display text-3xl md:text-4xl font-bold leading-tight tracking-tight text-slate-900 dark:text-white">
               Empowering young people through <span className="text-primary">leadership, education and community engagement</span>
             </h2>
             <div className="prose prose-lg text-slate-600 dark:text-slate-300 max-w-none">
@@ -126,28 +128,25 @@ export default async function AboutPage() {
               </p>
             </div>
           </div>
-          <div className="relative">
-            <div className="absolute -inset-4 bg-primary/10 rounded-2xl rotate-3" aria-hidden />
-            <div className="relative rounded-xl shadow-2xl overflow-hidden aspect-[4/3]">
-              <Image
-                src="/media/2021/11/1-scaled.jpg"
-                alt="Young people collaborating"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-            </div>
+          <div className="relative rounded-2xl border border-slate-200/80 shadow-lg overflow-hidden aspect-[4/3]">
+            <Image
+              src="/media/2021/11/1-scaled.jpg"
+              alt="Young people collaborating"
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
           </div>
         </div>
       </section>
 
       {/* Mission & Vision — check against the formally approved wording before publishing (master copy 2.4). */}
-      <section id="mission" className="py-20 bg-slate-50 dark:bg-background-dark scroll-mt-20">
+      <section id="mission" className="py-20 bg-slate-50 dark:bg-background-dark border-y border-slate-200/70 dark:border-slate-800 scroll-mt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="group bg-white dark:bg-surface-dark p-10 rounded-2xl border-2 border-transparent hover:border-primary transition-all duration-300 shadow-sm hover:shadow-xl">
-              <div className="size-14 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
-                <Flag className="w-8 h-8" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+            <div className="group bg-white dark:bg-surface-dark p-8 sm:p-10 rounded-2xl border border-slate-200/80 dark:border-slate-700 hover:border-primary/40 transition-all duration-200 shadow-sm hover:shadow-md">
+              <div className="size-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+                <Flag className="w-6 h-6" />
               </div>
               <h3 className="font-display text-2xl font-bold mb-4">Our Mission</h3>
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
