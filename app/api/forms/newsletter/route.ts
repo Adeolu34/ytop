@@ -37,6 +37,14 @@ export async function POST(request: NextRequest) {
 
     const body = await request.json();
 
+    // Silent honeypot trap for automated spam bots
+    if (typeof body?.website === 'string' && body.website.trim().length > 0) {
+      return NextResponse.json({
+        success: true,
+        message: 'Thank you for subscribing! Please check your email to confirm your subscription.',
+      });
+    }
+
     const validationResult = newsletterSchema.safeParse(body);
 
     if (!validationResult.success) {

@@ -22,7 +22,7 @@ const fontBody = Inter({
 export const metadata: Metadata = {
   title: "YTOP Global | Youth Empowerment, Leadership and Community Development",
   description: "YTOP Global empowers young people through leadership development, education, mentorship, capacity building and community engagement in Nigeria and beyond.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ytop.netlify.app'),
+  metadataBase: new URL(siteUrl()),
   icons: {
     icon: [
       { url: '/media/2023/02/YTOP-LOGO.png', type: 'image/png' },

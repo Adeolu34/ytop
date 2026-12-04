@@ -6,6 +6,7 @@ const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
   {
     key: 'Content-Security-Policy',
     value: [
@@ -14,12 +15,16 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
       "img-src 'self' data: blob: https://res.cloudinary.com https://ytop.netlify.app https://ytopglobal.org https://www.ytopglobal.org https://www.google-analytics.com",
-      "connect-src 'self' https://www.google-analytics.com https://analytics.google.com",
+      "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://api.paystack.co",
       "frame-src 'self' https://paystack.com",
       "object-src 'none'",
       "base-uri 'self'",
     ].join('; '),
   },
+];
+
+const adminNoIndexHeaders = [
+  { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
 ];
 
 const nextConfig: NextConfig = {
@@ -28,6 +33,14 @@ const nextConfig: NextConfig = {
       {
         source: '/(.*)',
         headers: securityHeaders,
+      },
+      {
+        source: '/admin/:path*',
+        headers: adminNoIndexHeaders,
+      },
+      {
+        source: '/yadmin/:path*',
+        headers: adminNoIndexHeaders,
       },
     ];
   },
