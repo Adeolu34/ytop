@@ -14,6 +14,7 @@ const INITIAL_STATE: SubmissionState = {
 
 export default function FooterNewsletterForm() {
   const [email, setEmail] = useState('');
+  const [website, setWebsite] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionState, setSubmissionState] =
     useState<SubmissionState>(INITIAL_STATE);
@@ -38,7 +39,7 @@ export default function FooterNewsletterForm() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, website }),
       });
 
       const payload = (await response.json().catch(() => null)) as
@@ -72,6 +73,17 @@ export default function FooterNewsletterForm() {
   return (
     <div>
       <form onSubmit={handleSubmit} className="flex flex-col gap-2.5 sm:flex-row">
+        {/* Honeypot field for automated spam bots */}
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          value={website}
+          onChange={(event) => setWebsite(event.target.value)}
+          className="hidden"
+        />
         <input
           type="email"
           value={email}

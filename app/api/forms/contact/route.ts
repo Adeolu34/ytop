@@ -50,6 +50,14 @@ export async function POST(request: NextRequest) {
 
     const body = await request.json();
 
+    // Silent honeypot trap for automated spam bots
+    if (typeof body?.website === 'string' && body.website.trim().length > 0) {
+      return NextResponse.json({
+        success: true,
+        message: 'Thank you for contacting us! We will get back to you soon.',
+      });
+    }
+
     const validationResult = contactFormSchema.safeParse(body);
 
     if (!validationResult.success) {

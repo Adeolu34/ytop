@@ -32,6 +32,7 @@ export default function EnquiryForm({
     organisation: '',
     subject: defaultSubject,
     message: '',
+    website: '',
   });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -73,11 +74,12 @@ export default function EnquiryForm({
           subject: values.subject.trim(),
           message: values.message.trim(),
           formType,
+          website: values.website,
         }),
       });
       if (response.ok) {
         setStatus('success');
-        setValues({ name: '', email: '', organisation: '', subject: defaultSubject, message: '' });
+        setValues({ name: '', email: '', organisation: '', subject: defaultSubject, message: '', website: '' });
       } else {
         const payload = (await response.json().catch(() => null)) as { error?: string } | null;
         setServerError(payload?.error ?? null);
@@ -103,6 +105,19 @@ export default function EnquiryForm({
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
+      {/* Honeypot field for automated spam bots */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="enq-website">Website</label>
+        <input
+          id="enq-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={values.website}
+          onChange={(e) => set('website', e.target.value)}
+        />
+      </div>
       {intro ? <p className="text-slate-700">{intro}</p> : null}
 
       <div>
